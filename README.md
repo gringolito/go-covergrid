@@ -134,11 +134,11 @@ instance whose `actions/upload-artifact` has the `v3.2.1-node20` tag.
 
 Your runners and instance also need:
 
-- **Linux runners with Docker and access to `ghcr.io`.** The embedded gate pulls its image from there.
+- **Linux runners (`amd64` or `arm64`) with Docker and access to `ghcr.io`.** The embedded gate
+  pulls its multi-arch image from there.
 - **`node` on `PATH`.** Every script step runs it. GitHub-hosted images have it, but self-hosted
   runners often don't. Add `actions/setup-node` before this action if yours don't.
-- **GitHub Connect or actions-sync**, so the runner can fetch this action and
-  `vladopajic/go-test-coverage`.
+- **GitHub Connect or actions-sync**, so the runner can fetch this action.
 
 GitHub Enterprise Server doesn't accept token uploads of user attachments, so the Grid Map image isn't
 available there. `gh` refuses `--attach` on enterprise hosts for the same reason. The action still

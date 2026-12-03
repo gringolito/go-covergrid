@@ -111,13 +111,15 @@ runs:
     - name: Run the coverage gate
       id: gate
       continue-on-error: true
-      uses: vladopajic/go-test-coverage@6890500b00a7e5862e54662c04ea9fa7c799ce1e # v2.23.0
-      with:
-        config: ${{ inputs.config }}
-        profile: ${{ inputs.profile }}
-        breakdown-file-name: ${{ steps.prepare.outputs.breakdown }}
-        diff-base-breakdown-file-name: ${{ steps.baseline.outputs.path }}
-        diff-threshold: ${{ inputs.diff-threshold }}
+      shell: bash
+      env:
+        GATE_WORK_DIR: ${{ steps.prepare.outputs.work }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_PROFILE: ${{ inputs.profile }}
+        INPUT_BREAKDOWN_FILE_NAME: ${{ steps.prepare.outputs.breakdown }}
+        INPUT_DIFF_BASE_BREAKDOWN_FILE_NAME: ${{ steps.baseline.outputs.path }}
+        INPUT_DIFF_THRESHOLD: ${{ inputs.diff-threshold }}
+      run: bash "${GITHUB_ACTION_PATH}/../scripts/run-gate.sh"
 
     - name: Upload the breakdown file for the next run's baseline
       uses: actions/upload-artifact@c24449f33cd45d4826c6702db7e49f7cdb9b551d # v3.2.1-node20

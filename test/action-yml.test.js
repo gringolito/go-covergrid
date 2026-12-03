@@ -106,7 +106,7 @@ test('no node script is invoked by a relative path', () => {
 // Third-party actions must be pinned to a full commit SHA, not a moving tag.
 test('every third-party action is pinned to a 40-character SHA', () => {
   const uses = [...TEXT.matchAll(/^\s*uses: (\S+)/gm)].map((m) => m[1])
-  assert.ok(uses.length >= 2)
+  assert.ok(uses.length >= 1)
   for (const ref of uses) {
     assert.match(ref, /@[0-9a-f]{40}$/, `${ref} is not pinned to a commit SHA`)
   }
@@ -201,7 +201,9 @@ test('the fetched baseline reaches the gate and the comment, and only when it wa
   const upload = block((b) => b.some((l) => l.startsWith('uses: actions/upload-artifact@')), 'uploading an artifact')
   assert.ok(upload.includes('  name: ${{ inputs.breakdown-artifact }}'), 'the upload and the fetch disagree on the name')
 
-  assert.ok(byId('gate').includes('  diff-base-breakdown-file-name: ${{ steps.baseline.outputs.path }}'))
+  assert.ok(
+    byId('gate').includes('  INPUT_DIFF_BASE_BREAKDOWN_FILE_NAME: ${{ steps.baseline.outputs.path }}'),
+  )
 
   const comment = block((b) => b[0] === 'name: Post the pull request comment', 'posting the comment')
   assert.ok(comment.includes("  HAS_BASELINE: ${{ steps.baseline.outputs.path != '' }}"))
